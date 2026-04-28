@@ -1,0 +1,72 @@
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Human Genome Variation Custom</title>
+    <id>http://www.zotero.org/styles/human-genome-variation-custom</id>
+    <link href="http://www.nature.com/hgv/" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-01-01T00:00:00+00:00</updated>
+  </info>
+
+  <!-- CITATIONS (SUPERSCRIPT NUMBERS) -->
+  <citation collapse="citation-number">
+    <layout vertical-align="sup">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY SETTINGS -->
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+
+      <!-- AUTHORS -->
+      <names variable="author">
+        <name initialize-with="." delimiter=", " and="none"/>
+        <et-al font-style="italic"/>
+      </names>
+      <text value=". "/>
+
+      <!-- TITLE -->
+      <text variable="title" suffix=". "/>
+
+      <!-- JOURNAL / BOOK -->
+      <choose>
+        <if type="article-journal">
+          <group delimiter=" ">
+            <text variable="container-title" form="short"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="volume"/>
+            <group prefix=":" delimiter="">
+              <text variable="page"/>
+            </group>
+          </group>
+        </if>
+
+        <else-if type="book">
+          <group delimiter=" ">
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+      </choose>
+
+      <!-- DOI -->
+      <text variable="DOI" prefix=" doi:"/>
+
+      <!-- URL + ACCESS DATE -->
+      <group prefix=" ">
+        <text variable="URL"/>
+        <date variable="accessed" prefix=" Accessed " suffix=".">
+          <date-part name="day"/>
+          <date-part name="month"/>
+          <date-part name="year"/>
+        </date>
+      </group>
+
+    </layout>
+  </bibliography>
+</style>
